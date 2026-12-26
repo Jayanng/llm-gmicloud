@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-gmicloud"
+version = "0.1.0"
+description = "GMI Cloud models, prices, image and speech commands for the llm CLI"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Jayanng" }]
+keywords = ["llm", "gmi-cloud", "gemini", "qwen", "deepseek", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "click",
+    "httpx",
+    "llm>=0.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.urls]
+Homepage = "https://github.com/Jayanng/llm-gmicloud"
+Repository = "https://github.com/Jayanng/llm-gmicloud"
+Issues = "https://github.com/Jayanng/llm-gmicloud/issues"
+Changelog = "https://github.com/Jayanng/llm-gmicloud/blob/Master/CHANGELOG.md"
+
+[project.entry-points.llm]
+gmicloud = "llm_gmicloud"
+
+[tool.setuptools.packages.find]
+include = ["llm_gmicloud*"]
+
+[tool.setuptools.package-data]
+llm_gmicloud = ["models.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
