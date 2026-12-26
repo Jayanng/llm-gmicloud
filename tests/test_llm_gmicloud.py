@@ -77,7 +77,10 @@ def test_build_payload_schema():
     prompt.options = model.Options()
     payload = plugin.build_payload(model._gmi_model_id, prompt, None, False)
     assert payload["response_format"]["type"] == "json_schema"
-    assert payload["response_format"]["json_schema"]["schema"]["additionalProperties"] is False
+    assert (
+        payload["response_format"]["json_schema"]["schema"]["additionalProperties"]
+        is False
+    )
 
 
 def test_attachment_parts():
